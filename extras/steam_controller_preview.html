@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Steam Controller (2026) — clickable layout preview v4</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0e0f12; --fg: #e6e6e6; --muted: #8a8d96;
+      --card: #1a1c20; --border: #2a2c32; --accent: #4ec5ff;
+    }
+    body { margin: 0; padding: 24px; background: var(--bg); color: var(--fg);
+      font-family: -apple-system, "Segoe UI", system-ui, sans-serif; }
+    h1 { font-size: 18px; margin: 0 0 4px 0; }
+    p.sub { font-size: 13px; color: var(--muted); margin: 0 0 18px 0; }
+    .frame { max-width: 760px; margin: 0 auto; background: var(--card);
+      border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .svg-host svg { width: 100%; height: auto; display: block; }
+    .status { margin-top: 14px; padding: 12px 16px; background: #0e0f12;
+      border: 1px solid var(--border); border-radius: 6px; font-size: 13px;
+      font-family: "SF Mono", Consolas, ui-monospace, monospace; min-height: 18px; }
+    .status .label { color: var(--muted); margin-right: 8px; }
+    .status .name { color: var(--accent); font-weight: 600; }
+    .legend { font-size: 11px; color: var(--muted); margin-top: 8px; text-align: center; }
+    .hotspot { cursor: pointer; transition: filter 0.12s, stroke 0.12s, fill 0.12s; }
+    .hotspot:hover { filter: brightness(1.6); }
+    .hotspot.btn    { stroke: #777; stroke-width: 1.2; }
+    .hotspot.btn:hover    { stroke: var(--accent); stroke-width: 2; }
+    .hotspot.pad    { stroke: #555; stroke-width: 1.2; }
+    .hotspot.pad:hover    { stroke: var(--accent); stroke-width: 2; }
+    .hotspot.paddle { stroke: #666; stroke-width: 1.2; }
+    .hotspot.paddle:hover { stroke: var(--accent); stroke-width: 2; }
+    .hotspot.dir    { fill: #2a2c32; stroke: #555; stroke-width: 1; }
+    .hotspot.dir:hover { fill: #1f4868; stroke: var(--accent); stroke-width: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <h1>Steam Controller (2026) — clickable layout preview (v4)</h1>
+    <p class="sub">v4: each stick has 4 directional wedges (LX/LY/RX/RY ±) + center click (L3/R3) — same axis-binding pattern as the DS4 layout in DS4Windows.</p>
+
+    <div class="svg-host">
+      <svg viewBox="0 0 500 410" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3a3d44"/><stop offset="100%" stop-color="#1f2025"/>
+          </linearGradient>
+          <radialGradient id="stickGrad" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#5a5d65"/><stop offset="100%" stop-color="#1a1b1f"/>
+          </radialGradient>
+          <radialGradient id="padGrad" cx="50%" cy="50%" r="65%">
+            <stop offset="0%" stop-color="#2b2d33"/><stop offset="100%" stop-color="#15161a"/>
+          </radialGradient>
+          <radialGradient id="steamGrad" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#3a4a5a"/><stop offset="100%" stop-color="#0f1418"/>
+          </radialGradient>
+        </defs>
+
+        <g class="hotspot btn" data-name="LT (L2 / Left Trigger, analog)" data-ds4="L2">
+          <rect x="80"  y="10" width="110" height="20" rx="10" fill="#2a2c32"/>
+          <text x="135" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#cfd2da">LT / L2</text>
+        </g>
+        <g class="hotspot btn" data-name="RT (R2 / Right Trigger, analog)" data-ds4="R2">
+          <rect x="310" y="10" width="110" height="20" rx="10" fill="#2a2c32"/>
+          <text x="365" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#cfd2da">RT / R2</text>
+        </g>
+        <g class="hotspot btn" data-name="LB (L1 / Left Bumper)" data-ds4="L1">
+          <rect x="95"  y="34" width="90" height="18" rx="9" fill="#34373d"/>
+          <text x="140" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#cfd2da">LB / L1</text>
+        </g>
+        <g class="hotspot btn" data-name="RB (R1 / Right Bumper)" data-ds4="R1">
+          <rect x="315" y="34" width="90" height="18" rx="9" fill="#34373d"/>
+          <text x="360" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#cfd2da">RB / R1</text>
+        </g>
+
+        <path d="M 80,110 C 70,70 120,55 160,65 L 340,65 C 380,55 430,70 420,110 L 440,150 C 460,190 450,240 410,270 L 380,310 C 360,330 290,330 250,330 C 210,330 140,330 120,310 L 90,270 C 50,240 40,190 60,150 Z"
+              fill="url(#bodyGrad)" stroke="#444" stroke-width="1.5"/>
+        <path d="M 60,180 C 35,200 35,250 55,280" fill="none" stroke="#2a2c32" stroke-width="2"/>
+        <path d="M 440,180 C 465,200 465,250 445,280" fill="none" stroke="#2a2c32" stroke-width="2"/>
+
+        <g class="hotspot btn" data-name="Steam button (Guide / PS)" data-ds4="PS">
+          <circle cx="250" cy="100" r="17" fill="url(#steamGrad)"/>
+          <circle cx="250" cy="100" r="6" fill="none" stroke="#9bbcd9" stroke-width="1.4"/>
+          <circle cx="252" cy="99" r="2" fill="#9bbcd9"/>
+        </g>
+        <g class="hotspot btn" data-name="View (Share / Back)" data-ds4="Share">
+          <rect x="190" y="92" width="26" height="14" rx="7" fill="#2a2c32"/>
+          <rect x="197" y="96" width="6" height="6" fill="none" stroke="#cfd2da" stroke-width="1"/>
+          <rect x="203" y="98" width="6" height="6" fill="none" stroke="#cfd2da" stroke-width="1"/>
+        </g>
+        <g class="hotspot btn" data-name="Menu (Options / Start)" data-ds4="Options">
+          <rect x="284" y="92" width="26" height="14" rx="7" fill="#2a2c32"/>
+          <line x1="290" y1="97" x2="304" y2="97" stroke="#cfd2da" stroke-width="1"/>
+          <line x1="290" y1="100" x2="304" y2="100" stroke="#cfd2da" stroke-width="1"/>
+          <line x1="290" y1="103" x2="304" y2="103" stroke="#cfd2da" stroke-width="1"/>
+        </g>
+
+        <rect x="60" y="125" width="55" height="55" rx="6" fill="#1a1c20"/>
+        <g class="hotspot btn" data-name="D-Pad Up"    data-ds4="DpadUp">   <rect x="78" y="125" width="20" height="20" rx="2" fill="#34373d"/></g>
+        <g class="hotspot btn" data-name="D-Pad Down"  data-ds4="DpadDown"> <rect x="78" y="160" width="20" height="20" rx="2" fill="#34373d"/></g>
+        <g class="hotspot btn" data-name="D-Pad Left"  data-ds4="DpadLeft"> <rect x="60" y="142" width="20" height="20" rx="2" fill="#34373d"/></g>
+        <g class="hotspot btn" data-name="D-Pad Right" data-ds4="DpadRight"><rect x="96" y="142" width="20" height="20" rx="2" fill="#34373d"/></g>
+        <rect x="83" y="147" width="10" height="10" rx="1" fill="#26282d"/>
+
+        <!-- LEFT STICK: wedges + center -->
+        <circle cx="170" cy="185" r="32" fill="#15171b" stroke="#3a3d44" stroke-width="1.5"/>
+        <path class="hotspot dir" data-name="Left Stick Up"    data-ds4="LYNeg" d="M 170,185 L 147.4,162.4 A 32,32 0 0 1 192.6,162.4 Z"/>
+        <path class="hotspot dir" data-name="Left Stick Right" data-ds4="LXPos" d="M 170,185 L 192.6,162.4 A 32,32 0 0 1 192.6,207.6 Z"/>
+        <path class="hotspot dir" data-name="Left Stick Down"  data-ds4="LYPos" d="M 170,185 L 192.6,207.6 A 32,32 0 0 1 147.4,207.6 Z"/>
+        <path class="hotspot dir" data-name="Left Stick Left"  data-ds4="LXNeg" d="M 170,185 L 147.4,207.6 A 32,32 0 0 1 147.4,162.4 Z"/>
+        <g pointer-events="none" fill="#cfd2da" opacity="0.7">
+          <polygon points="170,160 165,167 175,167"/>
+          <polygon points="195,185 188,180 188,190"/>
+          <polygon points="170,210 165,203 175,203"/>
+          <polygon points="145,185 152,180 152,190"/>
+        </g>
+        <g class="hotspot btn" data-name="Left Stick Click (L3)" data-ds4="L3">
+          <circle cx="170" cy="185" r="14" fill="url(#stickGrad)" stroke="#444" stroke-width="0.8"/>
+        </g>
+
+        <!-- RIGHT STICK -->
+        <circle cx="330" cy="185" r="32" fill="#15171b" stroke="#3a3d44" stroke-width="1.5"/>
+        <path class="hotspot dir" data-name="Right Stick Up"    data-ds4="RYNeg" d="M 330,185 L 307.4,162.4 A 32,32 0 0 1 352.6,162.4 Z"/>
+        <path class="hotspot dir" data-name="Right Stick Right" data-ds4="RXPos" d="M 330,185 L 352.6,162.4 A 32,32 0 0 1 352.6,207.6 Z"/>
+        <path class="hotspot dir" data-name="Right Stick Down"  data-ds4="RYPos" d="M 330,185 L 352.6,207.6 A 32,32 0 0 1 307.4,207.6 Z"/>
+        <path class="hotspot dir" data-name="Right Stick Left"  data-ds4="RXNeg" d="M 330,185 L 307.4,207.6 A 32,32 0 0 1 307.4,162.4 Z"/>
+        <g pointer-events="none" fill="#cfd2da" opacity="0.7">
+          <polygon points="330,160 325,167 335,167"/>
+          <polygon points="355,185 348,180 348,190"/>
+          <polygon points="330,210 325,203 335,203"/>
+          <polygon points="305,185 312,180 312,190"/>
+        </g>
+        <g class="hotspot btn" data-name="Right Stick Click (R3)" data-ds4="R3">
+          <circle cx="330" cy="185" r="14" fill="url(#stickGrad)" stroke="#444" stroke-width="0.8"/>
+        </g>
+
+        <g class="hotspot btn" data-name="Y button (DS4 Triangle)" data-ds4="Triangle">
+          <circle cx="395" cy="120" r="13" fill="#1a1c20"/>
+          <text x="395" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#e5d76a">Y</text>
+        </g>
+        <g class="hotspot btn" data-name="X button (DS4 Square)" data-ds4="Square">
+          <circle cx="370" cy="148" r="13" fill="#1a1c20"/>
+          <text x="370" y="153" text-anchor="middle" font-size="13" font-weight="700" fill="#5fa8ff">X</text>
+        </g>
+        <g class="hotspot btn" data-name="B button (DS4 Circle)" data-ds4="Circle">
+          <circle cx="420" cy="148" r="13" fill="#1a1c20"/>
+          <text x="420" y="153" text-anchor="middle" font-size="13" font-weight="700" fill="#ff6a6a">B</text>
+        </g>
+        <g class="hotspot btn" data-name="A button (DS4 Cross)" data-ds4="Cross">
+          <circle cx="395" cy="176" r="13" fill="#1a1c20"/>
+          <text x="395" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#7fd97f">A</text>
+        </g>
+
+        <g class="hotspot pad" data-name="Left Trackpad" data-ds4="LeftPad">
+          <rect x="95" y="230" width="130" height="80" rx="10" fill="url(#padGrad)"/>
+        </g>
+        <text x="160" y="275" text-anchor="middle" font-size="10" fill="#5a5d65" opacity="0.7">Left Trackpad</text>
+
+        <!-- Quick Access button between trackpads -->
+        <g class="hotspot btn" data-name="Quick Access (system menu)" data-ds4="Capture">
+          <radialGradient id="qaGrad" cx="50%" cy="40%" r="60%">
+            <stop offset="0%" stop-color="#4a4d55"/><stop offset="100%" stop-color="#1a1b1f"/>
+          </radialGradient>
+          <circle cx="250" cy="270" r="11" fill="url(#qaGrad)"/>
+          <circle cx="244" cy="270" r="1.6" fill="#cfd2da"/>
+          <circle cx="250" cy="270" r="1.6" fill="#cfd2da"/>
+          <circle cx="256" cy="270" r="1.6" fill="#cfd2da"/>
+        </g>
+        <text x="250" y="294" text-anchor="middle" font-size="8" fill="#7a7d85">Quick Access</text>
+
+        <g class="hotspot pad" data-name="Right Trackpad" data-ds4="RightPad">
+          <rect x="275" y="230" width="130" height="80" rx="10" fill="url(#padGrad)"/>
+        </g>
+        <text x="340" y="275" text-anchor="middle" font-size="10" fill="#5a5d65" opacity="0.7">Right Trackpad</text>
+
+        <g class="hotspot btn" data-name="Grip Left" data-ds4="GripL">
+          <path d="M 38,220 L 58,220 L 58,280 L 42,285 Z" fill="#2a2c32" stroke="#3a3d44"/>
+          <text x="48" y="254" text-anchor="middle" font-size="9" fill="#9598a3" transform="rotate(-90 48 254)">GRIP L</text>
+        </g>
+        <g class="hotspot btn" data-name="Grip Right" data-ds4="GripR">
+          <path d="M 442,220 L 462,220 L 458,285 L 442,280 Z" fill="#2a2c32" stroke="#3a3d44"/>
+          <text x="452" y="254" text-anchor="middle" font-size="9" fill="#9598a3" transform="rotate(90 452 254)">GRIP R</text>
+        </g>
+
+        <line x1="40" y1="350" x2="460" y2="350" stroke="#303541" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="250" y="345" text-anchor="middle" font-size="11" font-weight="600" fill="#9598a3">Back paddles (view from behind)</text>
+        <text x="160" y="370" text-anchor="middle" font-size="9" fill="#7a7d85">Left paddles</text>
+        <text x="340" y="370" text-anchor="middle" font-size="9" fill="#7a7d85">Right paddles</text>
+
+        <g class="hotspot paddle" data-name="L4 back paddle (upper-left)" data-ds4="SideL">
+          <ellipse cx="100" cy="395" rx="28" ry="14" fill="#2a2c32"/>
+          <text x="100" y="400" text-anchor="middle" font-size="12" font-weight="700" fill="#cfd2da">L4</text>
+        </g>
+        <g class="hotspot paddle" data-name="L5 back paddle (lower-left)" data-ds4="FnL">
+          <ellipse cx="180" cy="395" rx="28" ry="14" fill="#2a2c32"/>
+          <text x="180" y="400" text-anchor="middle" font-size="12" font-weight="700" fill="#cfd2da">L5</text>
+        </g>
+        <g class="hotspot paddle" data-name="R5 back paddle (lower-right)" data-ds4="FnR">
+          <ellipse cx="320" cy="395" rx="28" ry="14" fill="#2a2c32"/>
+          <text x="320" y="400" text-anchor="middle" font-size="12" font-weight="700" fill="#cfd2da">R5</text>
+        </g>
+        <g class="hotspot paddle" data-name="R4 back paddle (upper-right)" data-ds4="SideR">
+          <ellipse cx="400" cy="395" rx="28" ry="14" fill="#2a2c32"/>
+          <text x="400" y="400" text-anchor="middle" font-size="12" font-weight="700" fill="#cfd2da">R4</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="status"><span class="label">Click a hotspot:</span><span class="name" id="status-name">—</span></div>
+    <p class="legend">v4 — each stick: 4 directional wedges + center click. 25 hotspots total.</p>
+  </div>
+
+  <script>
+    document.querySelectorAll('.hotspot').forEach(el => {
+      el.addEventListener('click', () => {
+        const name = el.dataset.name || 'Unknown';
+        const ds4  = el.dataset.ds4 || '';
+        document.getElementById('status-name').textContent = ds4
+          ? `${name}    [DS4Controls.${ds4}]`
+          : name;
+      });
+    });
+  </script>
+</body>
+</html>

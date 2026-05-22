@@ -1,0 +1,56 @@
+﻿<Application x:Class="DS4WinWPF.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:DS4WinWPF"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             Startup="Application_Startup" Exit="Application_Exit" ShutdownMode="OnExplicitShutdown" SessionEnding="Application_SessionEnding">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- WPF-UI Fluent skin first — DS4's own DefaultTheme.xaml is
+                     merged afterwards so its custom brushes win on conflict. -->
+                <ui:ThemesDictionary Theme="Dark" />
+                <ui:ControlsDictionary />
+                <ResourceDictionary Source="DS4Forms/Themes/DefaultTheme.xaml" />
+                <!--<ResourceDictionary Source="DS4Forms/Themes/DarkTheme.xaml" />-->
+            </ResourceDictionary.MergedDictionaries>
+
+            <!--<SolidColorBrush x:Key="ForegroundColor" Color="{x:Static SystemColors.ActiveCaptionTextColor}" />-->
+
+            <Style TargetType="{x:Type Button}" x:Key="NoBGHoverBtn">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border Name="border" BorderThickness="0" Background="{TemplateBinding Background}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="{x:Type Window}" BasedOn="{StaticResource {x:Type Window}}">
+                <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+                <Setter Property="TextOptions.TextRenderingMode" Value="ClearType" />
+                <Setter Property="TextOptions.TextHintingMode" Value="Fixed" />
+                <Setter Property="Background" Value="{DynamicResource ApplicationBackgroundBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+            </Style>
+
+            <!-- Global unified action-button style. Inherits the WPF-UI implicit Button template
+                 (Fluent dark) and only adds consistent size + spacing.
+                 Usage: Style="{StaticResource ActionBtn}" — works everywhere across all windows. -->
+            <Style TargetType="Button" x:Key="ActionBtn" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="MinHeight" Value="32" />
+                <Setter Property="Padding" Value="12,4" />
+                <Setter Property="Margin" Value="0,0,8,0" />
+            </Style>
+
+            <!-- Primary action button — same Fluent style but bolder for emphasis (e.g. Save, OK). -->
+            <Style TargetType="Button" x:Key="PrimaryActionBtn" BasedOn="{StaticResource ActionBtn}">
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

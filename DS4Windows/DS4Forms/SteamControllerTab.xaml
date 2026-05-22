@@ -1,0 +1,356 @@
+<UserControl x:Class="DS4WinWPF.DS4Forms.SteamControllerTab"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="500" d:DesignWidth="800">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <Style TargetType="Border" x:Key="SteamCard">
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="Margin" Value="6" />
+            <Setter Property="MinWidth" Value="320" />
+            <Setter Property="MaxWidth" Value="500" />
+        </Style>
+        <Style TargetType="TextBlock" x:Key="SteamCardTitle">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+        <Style TargetType="TextBlock" x:Key="SteamCardKey">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,3" />
+            <Setter Property="Opacity" Value="0.75" />
+        </Style>
+        <Style TargetType="TextBlock" x:Key="SteamCardVal">
+            <Setter Property="Margin" Value="0,3" />
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  Background="{DynamicResource ApplicationBackgroundBrush}">
+        <StackPanel Margin="12">
+            <!-- Hero header -->
+            <StackPanel Orientation="Horizontal" Margin="6,8,6,12">
+                <TextBlock Text="🕹️" FontSize="32" VerticalAlignment="Center" Margin="0,0,12,0" />
+                <StackPanel>
+                    <TextBlock Text="Steam Controller (2026)" FontSize="22" FontWeight="Bold" />
+                    <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" Opacity="0.75" FontSize="12" Margin="0,2,0,0" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Responsive card grid -->
+            <WrapPanel Orientation="Horizontal">
+                <!-- Hardware status -->
+                <Border Style="{StaticResource SteamCard}">
+                    <StackPanel>
+                        <TextBlock Text="🔧 Hardware Status" Style="{StaticResource SteamCardTitle}" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="120" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Connection" Style="{StaticResource SteamCardKey}" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding ConnectionType}" Style="{StaticResource SteamCardVal}" />
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Link state" Style="{StaticResource SteamCardKey}" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding LinkStateText}" Style="{StaticResource SteamCardVal}" />
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Battery" Style="{StaticResource SteamCardKey}" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding BatteryText}" Style="{StaticResource SteamCardVal}" />
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="MAC / ID" Style="{StaticResource SteamCardKey}" />
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding MacAddress}" FontFamily="Consolas" Style="{StaticResource SteamCardVal}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Trackpad modes -->
+                <Border Style="{StaticResource SteamCard}">
+                    <StackPanel>
+                        <TextBlock Text="🖱 Trackpad Modes" Style="{StaticResource SteamCardTitle}" />
+                        <TextBlock Text="Current profile" FontSize="11" Opacity="0.6" Margin="0,0,0,8" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="120" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Right trackpad" Style="{StaticResource SteamCardKey}" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding RightTrackpadMode}" Style="{StaticResource SteamCardVal}" />
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Left trackpad" Style="{StaticResource SteamCardKey}" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding LeftTrackpadMode}" Style="{StaticResource SteamCardVal}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Live Diagnostics card — only updates while expanded -->
+                <Border Style="{StaticResource SteamCard}" MaxWidth="520">
+                    <StackPanel>
+                        <DockPanel>
+                            <CheckBox DockPanel.Dock="Right" IsChecked="{Binding DiagEnabled, Mode=TwoWay}"
+                                      VerticalAlignment="Center" ToolTip="Enable to start live polling at 5 Hz" />
+                            <Button DockPanel.Dock="Right" Click="RecordToggleBtn_Click" Margin="0,0,8,0"
+                                    Padding="10,4" MinHeight="28"
+                                    ToolTip="Continuously append one line per 200 ms (timestamp + button mask + 64-byte hex). Click again to stop.">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="⏺" FontSize="12" VerticalAlignment="Center" Margin="0,0,4,0" Foreground="#FFFF5050" />
+                                    <TextBlock Text="Record" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <Button DockPanel.Dock="Right" Click="ExportDiagBtn_Click" Margin="0,0,8,0"
+                                    Padding="10,4" MinHeight="28"
+                                    ToolTip="Save the current diagnostic snapshot to a .txt file for bug reports">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="📤" FontSize="12" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                    <TextBlock Text="Export" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <TextBlock Text="🔬 Live Diagnostics" Style="{StaticResource SteamCardTitle}" />
+                        </DockPanel>
+
+                        <!-- Rumble / haptic test buttons. Each fires a single
+                             on-demand event so you can pinpoint which path
+                             actually shakes the hardware. Useful for the
+                             grip-motor protocol-discovery work. -->
+                        <Border BorderBrush="#FF444444" BorderThickness="0,0,0,1" Margin="0,8,0,8" />
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock DockPanel.Dock="Left" Text="🎯 Vibration Tests" Style="{StaticResource SteamCardTitle}" Margin="0,0,12,0" />
+                            <Button Click="TestPadHapticLeft_Click" Margin="0,0,6,0" Padding="10,4" MinHeight="28"
+                                    ToolTip="Fires a single HapticPulse on the LEFT trackpad (CMD_TRIGGER_HAPTIC_PULSE 0x8F).">
+                                <TextBlock Text="◀ Pad L" VerticalAlignment="Center" />
+                            </Button>
+                            <Button Click="TestPadHapticRight_Click" Margin="0,0,6,0" Padding="10,4" MinHeight="28"
+                                    ToolTip="Fires a single HapticPulse on the RIGHT trackpad.">
+                                <TextBlock Text="Pad R ▶" VerticalAlignment="Center" />
+                            </Button>
+                            <Button Click="TestPadHapticBoth_Click" Margin="0,0,6,0" Padding="10,4" MinHeight="28"
+                                    ToolTip="Fires a single HapticPulse on BOTH trackpads.">
+                                <TextBlock Text="◀ Pad Both ▶" VerticalAlignment="Center" />
+                            </Button>
+                            <Button Click="TestRumbleStrong_Click" Margin="0,0,6,0" Padding="10,4" MinHeight="28"
+                                    ToolTip="Fires the full rumble path (Triton output report + 0xEB feature + pad fallback) at max intensity. If the GRIPS vibrate, the Triton output-report path works.">
+                                <TextBlock Text="💪 Rumble MAX" VerticalAlignment="Center" />
+                            </Button>
+                            <Button Click="TestRumbleStop_Click" Margin="0,0,6,0" Padding="10,4" MinHeight="28"
+                                    ToolTip="Stops any active rumble (sends 0 to all channels).">
+                                <TextBlock Text="⏹ Stop" VerticalAlignment="Center" />
+                            </Button>
+                            <TextBlock />
+                        </DockPanel>
+
+                        <!-- Per-opcode probe buttons. Each fires ONE haptic
+                             opcode for 1 second so the user can feel + log
+                             which one drives which motor. -->
+                        <DockPanel Margin="0,0,0,8">
+                            <TextBlock DockPanel.Dock="Left" Text="🔍 Opcode Probe" Style="{StaticResource SteamCardTitle}" Margin="0,0,12,0" />
+                            <Button Click="ProbeTest1_Click" Margin="0,0,6,0" Padding="10,4" MinHeight="28"
+                                    ToolTip="Output report 0x81 (MsgHapticPulse), side=2, 30ms pulses, max gain. 1 second burst.">
+                                <TextBlock Text="Test 1 · 0x81" VerticalAlignment="Center" />
+                            </Button>
+                            <Button Click="ProbeTest2_Click" Margin="0,0,6,0" Padding="10,4" MinHeight="28"
+                                    ToolTip="Output report 0x80 with type=1 (speculative trackpad route via rumble opcode), both speeds maxed. 1 second burst.">
+                                <TextBlock Text="Test 2 · 0x80 t=1" VerticalAlignment="Center" />
+                            </Button>
+                            <Button Click="ProbeTest3_Click" Margin="0,0,6,0" Padding="10,4" MinHeight="28"
+                                    ToolTip="Output report 0x80 with type=2, both speeds maxed. 1 second burst.">
+                                <TextBlock Text="Test 3 · 0x80 t=2" VerticalAlignment="Center" />
+                            </Button>
+                            <Button Click="ProbeTest4_Click" Margin="0,0,6,0" Padding="10,4" MinHeight="28"
+                                    ToolTip="Output report 0x80 with type=3, both speeds maxed. 1 second burst.">
+                                <TextBlock Text="Test 4 · 0x80 t=3" VerticalAlignment="Center" />
+                            </Button>
+                            <Button Click="ProbeTest5_Click" Margin="0,0,6,0" Padding="10,4" MinHeight="28"
+                                    ToolTip="Output report 0x82 (unknown opcode) with rumble-style payload. 1 second burst.">
+                                <TextBlock Text="Test 5 · 0x82" VerticalAlignment="Center" />
+                            </Button>
+                            <Button Click="ProbeTest6_Click" Margin="0,0,6,0" Padding="10,4" MinHeight="28"
+                                    ToolTip="Output report 0x83 (unknown opcode) with rumble-style payload. 1 second burst.">
+                                <TextBlock Text="Test 6 · 0x83" VerticalAlignment="Center" />
+                            </Button>
+                            <TextBlock />
+                        </DockPanel>
+
+                        <!-- Recording-Status sichtbar machen, sobald Recording läuft -->
+                        <TextBlock Text="{Binding RecordingStatus, Mode=OneWay}" FontSize="11" Opacity="0.85" Margin="0,0,0,8"
+                                   Foreground="#FFFF8888" />
+
+
+                        <TextBlock Text="Enable to verify protocol parsing against the live device. Polls at 5 Hz."
+                                   Opacity="0.7" FontSize="11" Margin="0,0,0,10" TextWrapping="Wrap" />
+
+                        <StackPanel IsEnabled="{Binding DiagEnabled}">
+                            <!-- Report rate + button mask -->
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Report rate" Style="{StaticResource SteamCardKey}" />
+                                <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource SteamCardVal}" FontFamily="Consolas">
+                                    <Run Text="{Binding DiagReportRateText, Mode=OneWay}" />
+                                    <Run Text="  ·  parse " /><Run Text="{Binding DiagParseLatencyText, Mode=OneWay}" />
+                                </TextBlock>
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Buttons" Style="{StaticResource SteamCardKey}" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource SteamCardVal}" FontFamily="Consolas">
+                                    <Run Text="{Binding DiagButtonsHex, Mode=OneWay}" />
+                                    <Run Text="    last swipe: " /><Run Text="{Binding DiagLastSwipeText, Mode=OneWay}" />
+                                </TextBlock>
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="Grip L / R" Style="{StaticResource SteamCardKey}" />
+                                <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,3">
+                                    <Border Width="14" Height="14" CornerRadius="7" Margin="0,0,4,0">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DiagGripLActive}" Value="True">
+                                                        <Setter Property="Background" Value="DodgerBlue" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+                                    <TextBlock Text="{Binding DiagGripLActive}" Margin="0,0,12,0" FontFamily="Consolas" />
+                                    <Border Width="14" Height="14" CornerRadius="7" Margin="0,0,4,0">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DiagGripRActive}" Value="True">
+                                                        <Setter Property="Background" Value="OrangeRed" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+                                    <TextBlock Text="{Binding DiagGripRActive}" FontFamily="Consolas" />
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Trackpad visualizers -->
+                            <TextBlock Text="Trackpads (live position)" FontSize="11" Opacity="0.7" Margin="0,0,0,4" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,8">
+                                <!-- Left trackpad -->
+                                <StackPanel>
+                                    <Border Width="96" Height="96" CornerRadius="48"
+                                            Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                                            BorderThickness="1">
+                                        <Canvas ClipToBounds="True">
+                                            <Ellipse Width="10" Height="10" Fill="DodgerBlue"
+                                                     Canvas.Left="{Binding DiagLeftTrackpadDotLeft, Mode=OneWay}"
+                                                     Canvas.Top="{Binding DiagLeftTrackpadDotTop, Mode=OneWay}" />
+                                        </Canvas>
+                                    </Border>
+                                    <TextBlock Text="Left" HorizontalAlignment="Center" FontSize="10" Opacity="0.7" />
+                                </StackPanel>
+                                <StackPanel Margin="16,0,0,0">
+                                    <Border Width="96" Height="96" CornerRadius="48"
+                                            Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                                            BorderThickness="1">
+                                        <Canvas ClipToBounds="True">
+                                            <Ellipse Width="10" Height="10" Fill="OrangeRed"
+                                                     Canvas.Left="{Binding DiagRightTrackpadDotLeft, Mode=OneWay}"
+                                                     Canvas.Top="{Binding DiagRightTrackpadDotTop, Mode=OneWay}" />
+                                        </Canvas>
+                                    </Border>
+                                    <TextBlock Text="Right" HorizontalAlignment="Center" FontSize="10" Opacity="0.7" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Trigger meters -->
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="50" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="L2" VerticalAlignment="Center" Opacity="0.7" />
+                                <ProgressBar Grid.Row="0" Grid.Column="1" Value="{Binding DiagLeftTriggerPct, Mode=OneWay}" Minimum="0" Maximum="100" Height="8" Margin="0,4" />
+                                <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding DiagLeftTriggerPct, StringFormat={}{0}%, Mode=OneWay}" FontFamily="Consolas" TextAlignment="Right" />
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="R2" VerticalAlignment="Center" Opacity="0.7" />
+                                <ProgressBar Grid.Row="1" Grid.Column="1" Value="{Binding DiagRightTriggerPct, Mode=OneWay}" Minimum="0" Maximum="100" Height="8" Margin="0,4" />
+                                <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding DiagRightTriggerPct, StringFormat={}{0}%, Mode=OneWay}" FontFamily="Consolas" TextAlignment="Right" />
+                            </Grid>
+
+                            <!-- Gyro / Accel -->
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="60" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="Gyro" Style="{StaticResource SteamCardKey}" />
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding DiagGyroText}" FontFamily="Consolas" FontSize="11" Margin="0,3" />
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="Accel" Style="{StaticResource SteamCardKey}" />
+                                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding DiagAccelText}" FontFamily="Consolas" FontSize="11" Margin="0,3" />
+                            </Grid>
+
+                            <!-- Raw bytes hex dump -->
+                            <TextBlock Text="Last input report (first 64 bytes)" FontSize="11" Opacity="0.7" Margin="0,4,0,4" />
+                            <Border CornerRadius="6" Padding="8"
+                                    Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                                <TextBlock Text="{Binding DiagRawBytesHex}" FontFamily="Consolas" FontSize="10"
+                                           TextWrapping="NoWrap" />
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Tips card -->
+                <Border Style="{StaticResource SteamCard}" MaxWidth="520">
+                    <StackPanel>
+                        <TextBlock Text="💡 Tips" Style="{StaticResource SteamCardTitle}" />
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,6">
+                            <Run FontWeight="SemiBold" Text="Back paddles" />
+                            <Run Text="map to the configurable extra-button slots:" />
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" Margin="16,0,0,2" Opacity="0.85">
+                            <Run Text="•  L4 → Side L,   L5 → Function Left" />
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" Margin="16,0,0,12" Opacity="0.85">
+                            <Run Text="•  R4 → Side R,   R5 → Function Right" />
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,8">
+                            <Run FontWeight="SemiBold" Text="Grip sensors" />
+                            <Run Text="appear in the profile binding list as 'Grip Left' / 'Grip Right'." />
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,8">
+                            <Run FontWeight="SemiBold" Text="Trackpad modes" />
+                            <Run Text="are set per-instance in Settings → Controllers → Steam Controller tab. Mouse mode + 'Touchpad as Mouse' in the profile gives lizard-mode-style behaviour." />
+                        </TextBlock>
+                        <Border CornerRadius="6" Padding="10" Margin="0,4,0,0"
+                                Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                            <TextBlock TextWrapping="Wrap" FontSize="11" Opacity="0.8">
+                                <Run Text="ℹ️  Status panel refreshes once per second. Live button/trackpad readouts are available via the Controller Readings view in the profile editor." />
+                            </TextBlock>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

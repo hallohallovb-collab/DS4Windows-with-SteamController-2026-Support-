@@ -1,0 +1,104 @@
+﻿<UserControl x:Class="DS4WinWPF.DS4Forms.RecordBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+             xmlns:lex="http://wpflocalizeextension.codeplex.com"
+             lex:LocalizeDictionary.DesignCulture=""
+             lex:ResxLocalizationProvider.DefaultAssembly="DS4Windows"
+             lex:ResxLocalizationProvider.DefaultDictionary="Strings"
+             xmlns:local="clr-namespace:DS4WinWPF.DS4Forms"
+             mc:Ignorable="d" 
+             d:DesignHeight="400" d:DesignWidth="800" KeyDown="UserControl_KeyDown" KeyUp="UserControl_KeyUp" MouseDown="UserControl_MouseDown" MouseUp="UserControl_MouseUp" Focusable="True" >
+    <UserControl.Resources>
+        <DataTemplate x:Key="DisplayTemplate">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="{Binding Image}" Height="16" Width="16" Margin="0,0,8,0" />
+                <TextBlock Text="{Binding Step.Name}" />
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate x:Key="EditTemplate">
+            <xctk:IntegerUpDown x:Name="waitIUD" Value="{Binding DisplayValue,UpdateSourceTrigger=Explicit}"
+                                KeyDown="WaitIUD_KeyDown" />
+        </DataTemplate>
+        <DataTemplate x:Key="EditRumbleTemplate">
+            <StackPanel x:Name="rumbleEditPabel" Orientation="Horizontal">
+                <xctk:IntegerUpDown x:Name="heavyRumbleUD" Value="{Binding RumbleHeavy,UpdateSourceTrigger=Explicit}" Minimum="0" Maximum="255" />
+                <xctk:IntegerUpDown x:Name="lightRumbleUD" Value="{Binding RumbleLight,UpdateSourceTrigger=Explicit}" Minimum="0" Maximum="255" />
+            </StackPanel>
+        </DataTemplate>
+
+        <local:RecordBoxResourcePaths x:Key="resourcePaths" />
+    </UserControl.Resources>
+    <DockPanel Margin="8">
+        <DockPanel DockPanel.Dock="Right" Width="200" LastChildFill="False" Margin="8,0">
+            <StackPanel DockPanel.Dock="Top">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Stretch">
+                    <Button x:Name="saveBtn" Content="{lex:Loc Save}" Click="SaveBtn_Click"
+                            Style="{StaticResource ActionBtn}" Width="92" FontWeight="SemiBold" />
+                    <Button x:Name="cancelBtn" Content="{lex:Loc Cancel}" Click="CancelBtn_Click"
+                            Style="{StaticResource ActionBtn}" Width="92" Margin="0" />
+                </StackPanel>
+
+                <Button x:Name="recordBtn" Content="{lex:Loc RecordText}" Click="RecordBtn_Click"
+                        Style="{StaticResource ActionBtn}" HorizontalAlignment="Stretch" Margin="0,10,0,0" />
+
+                <Button x:Name="clearStepsBtn" Content="{lex:Loc Clear}" Click="ClearStepsBtn_Click"
+                        Style="{StaticResource ActionBtn}" HorizontalAlignment="Stretch" Margin="0,10,0,0" />
+
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                    <Button x:Name="loadPresetBtn" Content="{lex:Loc RecordBox.LoadPreset}" Click="LoadPresetBtn_Click"
+                            Style="{StaticResource ActionBtn}" Width="92">
+                        <Button.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem x:Name="cycleProgPresetMenuItem" Header="Cycle Programs" Click="CycleProgPresetMenuItem_Click" />
+                                <MenuItem x:Name="loadPresetFromFileMenuItem" Header="From File..." Click="LoadPresetFromFileMenuItem_Click" />
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                    <Button x:Name="savePresetBtn" Content="{lex:Loc RecordBox.SavePreset}" Click="SavePresetBtn_Click"
+                            Style="{StaticResource ActionBtn}" Width="92" Margin="0" />
+                </StackPanel>
+
+                <Button x:Name="addWaitTimeBtn" Content="{lex:Loc RecordBox.InsertWait}" Click="AddWaitTimeBtn_Click"
+                        Style="{StaticResource ActionBtn}" HorizontalAlignment="Stretch" Margin="0,10,0,0" />
+
+                <CheckBox x:Name="recordDelaysCk" Content="{lex:Loc RecordBox.RecordDelays}" HorizontalAlignment="Center" IsChecked="{Binding RecordDelays}" Margin="0,10,0,0" />
+                <TextBlock Text="{lex:Loc RecordBox.DoubleClickWaitEdit}" Margin="0,10,0,0" />
+                <ComboBox x:Name="macroModeCombo" SelectedIndex="{Binding MacroModeIndex,FallbackValue=0}" Margin="0,10,0,0">
+                    <ComboBoxItem Content="{lex:Loc RecordBox.PlayOnce}" />
+                    <ComboBoxItem Content="{lex:Loc RecordBox.RepeatWhileHeld}" />
+                </ComboBox>
+                <CheckBox x:Name="useScanCode" Content="{lex:Loc ScanCode}" IsChecked="{Binding UseScanCode}" Margin="0,10,0,0"
+                          HorizontalAlignment="Center" />
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Bottom">
+                <StackPanel x:Name="mouseButtonsPanel">
+                    <Button x:Name="fourMouseBtn" Content="{lex:Loc RecordBox.FourthMB}" Click="FourMouseBtn_Click"
+                            Style="{StaticResource ActionBtn}" HorizontalAlignment="Stretch" />
+                    <Button x:Name="fiveMouseBtn" Content="{lex:Loc RecordBox.FifthMB}" Click="FiveMouseBtn_Click"
+                            Style="{StaticResource ActionBtn}" HorizontalAlignment="Stretch" Margin="0,10,0,0" />
+                </StackPanel>
+
+                <StackPanel x:Name="extraConPanel">
+                    <Button x:Name="addRumbleBtn" Content="{lex:Loc RecordBox.AddRumble}" Click="AddRumbleBtn_Click"
+                            Style="{StaticResource ActionBtn}" HorizontalAlignment="Stretch" Margin="0,20,0,0" />
+
+                    <Button x:Name="changeLightBtn" Content="{lex:Loc RecordBox.ChangeLightbarColor}" Click="ChangeLightBtn_Click"
+                            Style="{StaticResource ActionBtn}" HorizontalAlignment="Stretch" Margin="0,10,0,0" />
+                </StackPanel>
+            </StackPanel>
+        </DockPanel>
+        <DockPanel x:Name="leftSideDockPanel" DockPanel.Dock="Left">
+            <DockPanel DockPanel.Dock="Top">
+                <Label Content="{lex:Loc RecordBox.MacroOrder}" />
+                <Label Content="{lex:Loc RecordBox.UseActionToRecord}" DockPanel.Dock="Right" HorizontalAlignment="Right" />
+            </DockPanel>
+            <ListBox x:Name="macroListBox" ItemsSource="{Binding MacroSteps}" SelectedIndex="{Binding MacroStepIndex}"
+                     ItemTemplate="{StaticResource DisplayTemplate}" MouseDoubleClick="MacroListBox_MouseDoubleClick"
+                     LostFocus="MacroListBox_LostFocus">
+            </ListBox>
+        </DockPanel>
+    </DockPanel>
+</UserControl>
